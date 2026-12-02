@@ -1,5 +1,6 @@
 """Authentication controller for handling OAuth callbacks."""
 
+import html
 import logging
 from starlette.responses import HTMLResponse
 from starlette.requests import Request
@@ -88,6 +89,8 @@ class AuthController:
         Returns:
             HTML string for error page.
         """
+        # The error comes from the query string, so escape it before rendering.
+        safe_error = html.escape(error)
         return f"""
 <!DOCTYPE html>
 <html>
@@ -108,7 +111,7 @@ class AuthController:
         <h1>Authentication Error</h1>
         <p>There was an error during the authentication process:</p>
         <div class="highlight">
-            <strong>Error:</strong> {error}
+            <strong>Error:</strong> {safe_error}
         </div>
         <p>Please try the authentication process again or contact your administrator if the problem persists.</p>
     </div>
