@@ -48,9 +48,7 @@ param mcpClientId string = ''
 
 @secure()
 @description('The admin password for the virtual machine')
-// Ignoring the password warning as this is strictly for demo purposes and should be secured in a real-world scenario.
-#disable-next-line secure-parameter-default
-param vmAdminPassword string = '@Aa123456789' // should be secured in real world
+param vmAdminPassword string
 
 param modelsConfig array = []
 
@@ -81,27 +79,10 @@ resource nsgApim 'Microsoft.Network/networkSecurityGroups@2023-11-01' = {
   location: resourceGroup().location
 }
 
-// NSG for VM Subnet
+// NSG for VM Subnet - the jumpbox is reached through Azure Bastion only, so no inbound rules are needed
 resource nsgVm 'Microsoft.Network/networkSecurityGroups@2023-11-01' = {
   name: 'nsg-vm'
   location: resourceGroup().location
-  properties: {
-    securityRules: [
-      {
-        name: 'AllowSSH'
-        properties: {
-          priority: 100
-          direction: 'Inbound'
-          access: 'Allow'
-          protocol: 'Tcp'
-          sourcePortRange: '*'
-          destinationPortRange: '22'
-          sourceAddressPrefix: '*'
-          destinationAddressPrefix: '*'
-        }
-      }
-    ]
-  }
 }
 
 // VNET and Subnets
@@ -635,20 +616,6 @@ resource bastionHost 'Microsoft.Network/bastionHosts@2024-05-01' = {
   }
 }
 
-// Public IP for VM
-resource publicIp 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
-  name: 'pip-${vmName}'
-  location: resourceGroup().location
-  sku: {
-    name: 'Standard'
-    tier: 'Regional'
-  }
-  properties: {
-    publicIPAllocationMethod: 'Static'
-    idleTimeoutInMinutes: 4
-  }
-}
-
 // Network Interface for VM
 resource networkInterface 'Microsoft.Network/networkInterfaces@2023-09-01' = {
   name: 'nic-${vmName}'
@@ -661,9 +628,6 @@ resource networkInterface 'Microsoft.Network/networkInterfaces@2023-09-01' = {
           privateIPAllocationMethod: 'Dynamic'
           subnet: {
             id: virtualNetwork::subnetVm.id
-          }
-          publicIPAddress: {
-            id: publicIp.id
           }
         }
       }
