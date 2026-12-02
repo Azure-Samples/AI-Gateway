@@ -198,6 +198,9 @@ labs/ai-foundry-sdk/params.json
 # Ignore all params.json files in any directory
 **/params.json
 
+# Ignore locally generated lab VM passwords
+**/.vm-admin-password
+
 # Ignore notebook checkpoints
 **/.ipynb_checkpoints/
 

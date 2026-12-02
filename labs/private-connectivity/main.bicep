@@ -55,9 +55,7 @@ param vmAdminUsername string = 'azureuser'
 
 @secure()
 @description('The admin password for the virtual machine')
-// Ignoring the password warning as this is strictly for demo purposes and should be secured in a real-world scenario.
-#disable-next-line secure-parameter-default
-param vmAdminPassword string = '@Aa123456789' // should be secured in real world
+param vmAdminPassword string
 
 // ------------------
 //    VARIABLES
