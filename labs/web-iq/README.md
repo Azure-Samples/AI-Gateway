@@ -88,7 +88,7 @@ The deployment creates an APIM instance, two consumer subscriptions, a Web IQ ba
 | [openapi.json](openapi.json) | Define Web Search, Browse, and MCP operations and their stable operation IDs. |
 | [policy.xml](policy.xml) | Handle credentials, classify MCP traffic, block Browse, forward requests, and emit metrics. |
 | [content-safety-outbound.xml](content-safety-outbound.xml) | Analyze response text with the standard categories and attach moderation telemetry. |
-| [content_safety.py](content_safety.py) | Extract moderation telemetry from REST/MCP results and format notebook table rows. |
+| [content_safety_helper.py](content_safety_helper.py) | Extract moderation telemetry from REST/MCP results and format notebook table rows. |
 | [clean-up-resources.ipynb](clean-up-resources.ipynb) | Remove the lab resource group using the shared cleanup helper. |
 
 The notebooks use [shared/utils.py](../../shared/utils.py) and the repository's [Python environment](../../pyproject.toml). The deployment notebook generates a local `params.json`. An optional `.env` stores local configuration. Both filenames are ignored by Git.
