@@ -19,7 +19,7 @@ authors:
 
 ## [Model Routing lab](model-routing.ipynb)
 
-[![flow](../../images/model-routing.gif)](built-in-logging.ipynb)
+[![flow](../../images/model-routing.gif)](model-routing.ipynb)
 
 Playground to try routing to an AI Foundry backend based on the requested model.
 
