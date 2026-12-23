@@ -9,7 +9,7 @@ authors: ["jonesethan"]
 
 # APIM ❤️ AI Foundry
 
-## [Azure ML Model as MCP Server lab](azureml-model.ipynb)
+## [Azure ML Model as MCP Server lab](azure-ml-models.ipynb)
 
 Playground to deploy a trained ML model to an Azure ML online endpoint and expose it as an MCP server through Azure API Management for cloud-based agents in Foundry.
 
@@ -36,7 +36,7 @@ Playground to deploy a trained ML model to an Azure ML online endpoint and expos
 
 ### 🚀 Get started
 
-Proceed by opening the [Jupyter notebook](azureml-model.ipynb), and follow the steps provided.
+Proceed by opening the [Jupyter notebook](azure-ml-models.ipynb), and follow the steps provided.
 
 ### 🗑️ Clean up resources
 
