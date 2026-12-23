@@ -194,7 +194,7 @@ smart-open==6.4.0
 smmap==5.0.2
 sortedcontainers==2.4.0
 sparse==0.15.5
-sqlparse==0.5.3
+sqlparse==0.6.1
 stack-data==0.6.3
 stanio==0.5.1
 statsmodels==0.13.5
